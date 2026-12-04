@@ -3,6 +3,7 @@
 
 #include <cstdlib>
 #include "Ray.h"
+#include "../Camera.h"
 
 glm::vec3 RayColor(const Ray& ray)
 {
@@ -25,6 +26,8 @@ int main(int argc, char* argv[])
 {
     constexpr int WIDTH = 800;
     constexpr int HEIGHT = 600;
+
+    Camera camera;
 
     Renderer renderer;
 
