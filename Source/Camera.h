@@ -1,5 +1,5 @@
 #pragma once
-#include "Source/Ray.h"
+#include "Ray.h"
 
 class Camera
 {

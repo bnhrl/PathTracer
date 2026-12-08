@@ -14,9 +14,9 @@ struct Ray
     }
 
     glm::vec3 operator*(float t) {
-        return this->at(t);
+        return this->At(t);
     }
-    glm::vec3 at(float t) {
+    glm::vec3 At(float t) const {
         return origin + direction * t;
     }
 };
