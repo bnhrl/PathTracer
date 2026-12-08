@@ -18,7 +18,7 @@ public:
     void AddObject(std::unique_ptr<Object> object);
 
 private:
-    glm::vec3 Trace(const Ray& ray);
+    glm::vec3 Trace(const Ray& ray, int depth);
 
 private:
     glm::vec3 GetSkyColor(const Ray& ray) const;

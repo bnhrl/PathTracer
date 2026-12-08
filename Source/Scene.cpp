@@ -30,7 +30,7 @@ void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples)
                 Ray ray = camera.GetRay(uv);
 
                 // trace ray
-                color += Trace(ray);
+                color += Trace(ray, 10);
             }
 
             // average the accumulated sample colors
@@ -46,9 +46,11 @@ void Scene::AddObject(std::unique_ptr<Object> object)
     m_objects.push_back(std::move(object));
 }
 
-glm::vec3 Scene::Trace(const Ray& ray)
+glm::vec3 Scene::Trace(const Ray& ray, int depth)
 {
-    // find the closest object intersected by this ray
+    // out of bounces: no more light
+    if (depth <= 0) return glm::vec3{ 0 };
+
     HitRecord record;
     bool hit = false;
     float closest = std::numeric_limits<float>::infinity();
@@ -61,8 +63,19 @@ glm::vec3 Scene::Trace(const Ray& ray)
         }
     }
 
-    // get color from ray
-    return (hit) ? record.color : GetSkyColor(ray);
+    // missed everything: the sky lights the ray
+    if (!hit) return GetSkyColor(ray);
+
+    glm::vec3 attenuation;
+    Ray scattered;
+    if (record.material->Scatter(ray, record, attenuation, scattered))
+    {
+        return attenuation * Trace(scattered, depth - 1);
+    }
+
+    // Scatter returned false: an Emissive returns its light,
+    // anything else (a metal ray under the surface) returns black
+    return record.material->GetEmission();
 }
 
 glm::vec3 Scene::GetSkyColor(const Ray& ray) const

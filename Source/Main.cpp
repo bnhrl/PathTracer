@@ -23,10 +23,14 @@ int main(int argc, char* argv[])
     Camera camera(ASPECT_RATIO);
     Scene scene;
 
-    scene.AddObject(std::make_unique<Plane>(glm::vec3{ 0, -1.25f, -5 }, glm::vec3(0, 1, 0.5f), glm::vec3{0.37f, 0.5f, 0.67f}));
-    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 0, 0, -5 }, 1.0f, glm::vec3{ 1, 0, 0 }));
-    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 1, 0, -4 }, 1.0f, glm::vec3{ 0, 1, 0.5f }));
-    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ -4, -1, -6 }, 1.5f, glm::vec3{ 0.5f, 0, 1 }));
+    auto red = std::make_shared<Lambertian>(glm::vec3{ 1, 0, 0 });
+    auto green_metallic = std::make_shared<Metal>(glm::vec3{ 0, 1, 0 }, 0.5f);
+    auto blue_dialetric = std::make_shared<Metal>(glm::vec3{ 0, 0, 1 }, 0.5f);
+
+    scene.AddObject(std::make_unique<Plane>(glm::vec3{ 0, -1.25f, -5 }, glm::vec3(0, 1, 0), red));
+    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 0, 0, -5 }, 1.0f, red));
+    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 1, 0, -4 }, 1.0f, blue_dialetric));
+    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ -4, -1, -6 }, 1.5f, green_metallic));
 
     bool quit = false;
     while (!quit)
@@ -46,7 +50,7 @@ int main(int argc, char* argv[])
             break;
 
         framebuffer.Clear();
-        scene.Render(framebuffer, camera);
+        scene.Render(framebuffer, camera, 8);
         framebuffer.Update();
         renderer.Present(framebuffer.GetTexture());
     }
