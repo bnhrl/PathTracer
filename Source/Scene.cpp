@@ -4,6 +4,8 @@
 #include "Random.h"
 #include "RayColor.h"
 
+#include <iostream>
+
 
 void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples)
 {
@@ -38,6 +40,7 @@ void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples)
             // set the framebuffer pixel
             framebuffer.SetPixel(x, y, color);
         }
+        std::cout << "y: " << y << "\t / " << framebuffer.GetHeight() << "\n";
     }
 }
 
