@@ -4,18 +4,19 @@
 class Camera
 {
 	public:
-		Camera(float aspectRatio = 1.0f) :
-			m_aspectRatio{ aspectRatio }
+		Camera(float fov = 60.0f, float aspectRatio = 1.0f) :m_fov{ fov },m_aspectRatio { aspectRatio }
 		{
 			CalculateViewport();
 		}
 
 		Ray GetRay(const glm::vec2& uv) const;
+		void SetView(const glm::vec3& eye, const glm::vec3& target, const glm::vec3& up = { 0.0f, 1.0f, 0.0f });
 
 	private:
 		void CalculateViewport();
 
 	private:
+		float m_fov = 60.0f;
 		glm::vec3 m_eye{ 0, 0, 0 };
 		float m_aspectRatio{ 1.0f };
 

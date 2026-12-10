@@ -30,7 +30,7 @@ void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples)
                 Ray ray = camera.GetRay(uv);
 
                 // trace ray
-                color += Trace(ray, 10);
+                color += Trace(ray, 5);
             }
 
             // average the accumulated sample colors
